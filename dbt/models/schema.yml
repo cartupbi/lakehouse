@@ -1,0 +1,44 @@
+version: 2
+
+models:
+
+  - name: stg_orders_enriched
+    description: "Cleaned and enriched orders from DB1 with customer metadata"
+    columns:
+      - name: order_id
+        description: "Primary key"
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: total_amount
+        tests: [not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['completed', 'shipped', 'processing']
+
+  - name: stg_transactions_clean
+    description: "Deduplicated transactions from DB2 with user metadata"
+    columns:
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: user_id
+        tests: [not_null]
+      - name: amount
+        tests: [not_null]
+
+  - name: daily_revenue
+    description: "Daily revenue aggregated by country and customer segment"
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: revenue
+        tests: [not_null]
+
+  - name: user_ltv
+    description: "Lifetime value per user — primary Superset customer analytics source"
+    columns:
+      - name: user_id
+        tests: [not_null, unique]
+      - name: lifetime_value
+        tests: [not_null]

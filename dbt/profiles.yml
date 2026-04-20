@@ -1,0 +1,20 @@
+lakehouse:
+  target: prod
+  outputs:
+
+    # Production — ClickHouse on the server
+    prod:
+      type: clickhouse
+      schema: warehouse
+      host: "{{ env_var('CLICKHOUSE_HOST', 'clickhouse') }}"
+      port: 8123
+      user: "{{ env_var('CLICKHOUSE_USER', 'chuser') }}"
+      password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+      secure: false
+      verify: false
+
+    # Local development — DuckDB (no server needed)
+    dev:
+      type: duckdb
+      path: /tmp/lakehouse_dev.duckdb
+      schema: main

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<clickhouse>
+    <!-- Allow more concurrent queries for dashboard usage -->
+    <max_concurrent_queries>200</max_concurrent_queries>
+
+    <!-- Memory limits — tuned for 22 GB server -->
+    <max_server_memory_usage_to_ram_ratio>0.4</max_server_memory_usage_to_ram_ratio>
+    <max_memory_usage>6000000000</max_memory_usage>
+
+    <!-- Query timeout -->
+    <max_execution_time>120</max_execution_time>
+
+    <!-- Allow external access (Superset connects from another container) -->
+    <listen_host>0.0.0.0</listen_host>
+
+    <!-- Keep query logs for 7 days -->
+    <query_log>
+        <database>system</database>
+        <table>query_log</table>
+        <partition_by>toYYYYMM(event_date)</partition_by>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+    </query_log>
+
+    <!-- S3 / MinIO integration (for reading Iceberg/Parquet directly) -->
+    <s3>
+        <endpoint>http://minio:9000</endpoint>
+    </s3>
+</clickhouse>
